@@ -1,0 +1,21 @@
+{
+  "name": "@amble/terminal-appearance",
+  "version": "0.1.0-preview.2",
+  "private": true,
+  "description": "Optional terminal appearance editor for Amble.",
+  "license": "Apache-2.0",
+  "files": [
+    "paseo-plugin.json",
+    "index.client.tsx",
+    "client",
+    "README.md",
+    "OVERVIEW.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "assets"
+  ],
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

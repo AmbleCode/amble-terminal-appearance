@@ -1,0 +1,29 @@
+{
+  "id": "terminal-appearance",
+  "name": "Terminal Appearance",
+  "description": "Customize terminal fonts and colors, with reviewed Ghostty imports.",
+  "requirements": {
+    "paseo": ">=0.11.2 <1.0.0",
+    "lyre": ">=0.1.8-test <1.0.0 || 0.2.0-test",
+    "capabilities": ["terminal-appearance-v1"]
+  },
+  "icon": "assets/icon.png",
+  "demo": {
+    "title": "Customize terminal appearance",
+    "summary": "The real Terminal Appearance extension with its font controls, preview, color disclosure and Ghostty import.",
+    "recordedVersion": "0.1.0-preview.2",
+    "steps": [
+      "Choose a terminal font and size, then check the preview.",
+      "Open Terminal colors to edit the device-local palette.",
+      "Save explicitly, or review a pasted Ghostty configuration before applying supported values."
+    ],
+    "images": [
+      {
+        "src": "assets/demo/panel.png",
+        "alt": "Terminal font and size controls, sample terminal output, colors and Ghostty import",
+        "caption": "Real extension settings in a browser fixture. Sample output is part of its built-in preview."
+      }
+    ],
+    "agentUses": []
+  }
+}
