@@ -1,6 +1,6 @@
 # Terminal Appearance
 
-Customize Amble's (formerly Amble's) terminal font, size and colors, preview changes, or review and
+Customize Amble's terminal font, size and colors, preview changes, or review and
 import supported appearance fields from a Ghostty configuration. Includes custom
 font stacks, fractional sizes, all 16 ANSI colors, cursor and selection colors,
 and separate Save and Reset actions. The terminal workspace remains built in.

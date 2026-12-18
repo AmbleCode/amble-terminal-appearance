@@ -1,6 +1,6 @@
 {
   "name": "@amble/terminal-appearance",
-  "version": "0.1.0-preview.2",
+  "version": "0.1.0-preview.3",
   "private": true,
   "description": "Optional terminal appearance editor for Amble.",
   "license": "Apache-2.0",

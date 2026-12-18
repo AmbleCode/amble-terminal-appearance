@@ -1,6 +1,6 @@
 # Terminal Appearance
 
-Optional terminal fonts, colors and reviewed Ghostty appearance import for Amble (formerly Amble).
+Optional terminal fonts, colors and reviewed Ghostty appearance import for Amble.
 The terminal workspace and its processes remain built into Amble.
 
 Requires Amble **0.1.8-test or later (below 0.3.0; 0.2.x needs validation on a 0.2.0 host)** with the `terminal-appearance-v1` bridge on
