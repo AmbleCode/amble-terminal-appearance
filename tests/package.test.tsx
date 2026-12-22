@@ -4,6 +4,23 @@ import { describe, expect, it, vi } from "vitest";
 import { ANSI_COLOR_KEYS, TERMINAL_COLOR_KEYS } from "@amble/plugin/client/terminal-appearance";
 import { terminalAppearanceResources } from "@/i18n/resources/terminal-appearance";
 
+const VERSION = /^(\d+)\.(\d+)\.(\d+)(?:-([a-z]+)\.(\d+))?$/;
+// Orders two versions of the form 1.2.3 or 1.2.3-preview.4; a release sorts after its previews.
+function compareVersions(a: string, b: string): number {
+  const [x, y] = [a, b].map((value) => {
+    const match = VERSION.exec(value);
+    if (!match) throw new Error(`Not a valid version: ${value}`);
+    return match;
+  });
+  for (let i = 1; i <= 3; i += 1) {
+    if (Number(x![i]) !== Number(y![i])) return Number(x![i]) - Number(y![i]);
+  }
+  if (!x![4] && !y![4]) return 0;
+  if (!x![4]) return 1;
+  if (!y![4]) return -1;
+  return x![4] === y![4] ? Number(x![5]) - Number(y![5]) : x![4] < y![4] ? -1 : 1;
+}
+
 vi.mock("../client/settings", () => ({ TerminalAppearanceSection: () => null }));
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -41,7 +58,7 @@ describe("manifest", () => {
     expect(existsSync(path.join(root, "index.server.ts"))).toBe(false);
     expect(JSON.stringify(manifest)).not.toMatch(/"(tools|permissions|server)"/);
   });
-  it("the host's plugin catalog offers this version, licence and tag", () => {
+  it("the host's plugin catalog offers a version no newer than this package, with its licence and tag", () => {
     const catalog = JSON.parse(
       readFileSync(
         path.join(
@@ -53,9 +70,11 @@ describe("manifest", () => {
     ) as Record<string, any>[];
     const entry = catalog.find((item) => item.id === manifest.id)!;
     expect(entry).toBeDefined();
-    expect(entry.version).toBe(pkg.version);
+    // A repository releases before the host catalog adopts the new version.
+    expect(entry.version).toMatch(VERSION);
+    expect(compareVersions(entry.version, pkg.version)).toBeLessThanOrEqual(0);
     expect(entry.license).toBe(pkg.license);
-    expect(entry.releaseTag).toBe(`${manifest.id}-v${pkg.version}`);
+    expect(entry.releaseTag).toBe(`${manifest.id}-v${entry.version}`);
   });
 });
 
