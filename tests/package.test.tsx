@@ -1,15 +1,17 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { ANSI_COLOR_KEYS, TERMINAL_COLOR_KEYS } from "@lyre/plugin/client/terminal-appearance";
+import { ANSI_COLOR_KEYS, TERMINAL_COLOR_KEYS } from "@amble/plugin/client/terminal-appearance";
 import { terminalAppearanceResources } from "@/i18n/resources/terminal-appearance";
 
 vi.mock("../client/settings", () => ({ TerminalAppearanceSection: () => null }));
 
 const root = path.resolve(import.meta.dirname, "..");
+// node_modules is a link to the host app workspace, whose parent holds packages/.
+const hostApp = path.dirname(realpathSync(path.join(root, "node_modules")));
 const read = (name: string) => readFileSync(path.join(root, name), "utf8");
 const json = (name: string) => JSON.parse(read(name));
-const manifest = json("paseo-plugin.json");
+const manifest = json("amble-plugin.json");
 const pkg = json("package.json");
 
 function clientSources(): string[] {
@@ -43,8 +45,8 @@ describe("manifest", () => {
     const catalog = JSON.parse(
       readFileSync(
         path.join(
-          root,
-          "node_modules/@getpaseo/server/src/features/plugin-inventory/curated-plugins/built-addons.json",
+          hostApp,
+          "packages/server/src/features/plugin-inventory/curated-plugins/built-addons.json",
         ),
         "utf8",
       ),
@@ -60,7 +62,7 @@ describe("manifest", () => {
 describe("package", () => {
   it("ships the entry, client code, notices and licence", () => {
     for (const entry of [
-      "paseo-plugin.json",
+      "amble-plugin.json",
       "index.client.tsx",
       "client",
       "README.md",
@@ -100,7 +102,7 @@ describe("no hidden capability", () => {
   });
   it("imports host functionality only through the terminal-appearance bridge, react and react-native", () => {
     const allowed =
-      /^(react|react-native|@lyre\/plugin\/client\/terminal-appearance|@lyre\/plugin\/client|\.\/.*)$/;
+      /^(react|react-native|@amble\/plugin\/client\/terminal-appearance|@amble\/plugin\/client|\.\/.*)$/;
     for (const file of ["index.client.tsx", ...clientSources()]) {
       for (const match of read(file).matchAll(/from "([^"]+)"/g))
         expect(match[1], `${file}: ${match[1]}`).toMatch(allowed);
@@ -113,7 +115,7 @@ describe("host integration", () => {
     const declared = new Set(
       [
         ...readFileSync(
-          path.join(root, "node_modules/@getpaseo/plugin/src/client/terminal-appearance.ts"),
+          path.join(hostApp, "packages/plugin/src/client/terminal-appearance.ts"),
           "utf8",
         ).matchAll(/export (?:declare )?(?:function|const|interface|type) (\w+)/g),
       ].map((m) => m[1]),
@@ -122,7 +124,7 @@ describe("host integration", () => {
     const used = new Set<string>();
     for (const file of ["index.client.tsx", ...clientSources()]) {
       for (const match of read(file).matchAll(
-        /import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+"@lyre\/plugin\/client\/terminal-appearance"/g,
+        /import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+"@amble\/plugin\/client\/terminal-appearance"/g,
       )) {
         for (const name of match[1].split(",")) {
           const clean = name

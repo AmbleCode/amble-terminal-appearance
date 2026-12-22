@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { forwardRef, useImperativeHandle, useRef, type ReactNode } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { TerminalAppearanceSettings } from "@lyre/plugin/client/terminal-appearance";
+import type { TerminalAppearanceSettings } from "@amble/plugin/client/terminal-appearance";
 
 type Saved = { terminalAppearance?: TerminalAppearanceSettings };
 const host = {
@@ -13,9 +13,9 @@ const host = {
 const bounds = { minFontSize: 8, maxFontSize: 32 };
 
 // A minimal stand-in for the host's presentation components; the logic under test is the add-on's.
-vi.mock("@lyre/plugin/client/terminal-appearance", async () => {
-  const real = await vi.importActual<typeof import("@lyre/plugin/client/terminal-appearance")>(
-    "@lyre/plugin/client/terminal-appearance",
+vi.mock("@amble/plugin/client/terminal-appearance", async () => {
+  const real = await vi.importActual<typeof import("@amble/plugin/client/terminal-appearance")>(
+    "@amble/plugin/client/terminal-appearance",
   );
   const Box = ({ children }: { children?: ReactNode }) => <View>{children}</View>;
   return {

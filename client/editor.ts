@@ -7,7 +7,7 @@ import {
   type TerminalAppearanceSettings,
   type TerminalFontBounds,
   type TerminalColorKey,
-} from "@lyre/plugin/client/terminal-appearance";
+} from "@amble/plugin/client/terminal-appearance";
 import { parseGhosttyConfig, type GhosttyImportReview } from "./ghostty-import";
 
 export type AppearanceField = "fontFamily" | "fontSize" | TerminalColorKey;

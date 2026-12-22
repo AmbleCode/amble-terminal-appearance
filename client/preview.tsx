@@ -6,7 +6,7 @@ import { useMemo } from "react";
 import {
   useTerminalAppearanceHost,
   type ResolvedTerminalAppearance,
-} from "@lyre/plugin/client/terminal-appearance";
+} from "@amble/plugin/client/terminal-appearance";
 
 export function TerminalAppearancePreview({
   appearance,

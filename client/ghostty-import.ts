@@ -10,7 +10,7 @@ import {
   type TerminalAppearanceSettings,
   type TerminalColorKey,
   type TerminalFontBounds,
-} from "@lyre/plugin/client/terminal-appearance";
+} from "@amble/plugin/client/terminal-appearance";
 
 const COLOR_KEYS: Record<string, TerminalColorKey> = {
   background: "background",
