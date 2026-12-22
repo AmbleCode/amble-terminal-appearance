@@ -5,7 +5,7 @@
   "description": "Optional terminal appearance editor for Amble.",
   "license": "Apache-2.0",
   "files": [
-    "paseo-plugin.json",
+    "amble-plugin.json",
     "index.client.tsx",
     "client",
     "README.md",
@@ -16,6 +16,7 @@
   ],
   "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   }
 }

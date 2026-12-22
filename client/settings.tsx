@@ -17,7 +17,7 @@ import {
   type TerminalAppearanceSettings,
   type TerminalColorKey,
   type SettingsInputHandle as EditingTextInputHandle,
-} from "@lyre/plugin/client/terminal-appearance";
+} from "@amble/plugin/client/terminal-appearance";
 import {
   editTerminalAppearance,
   openTerminalAppearanceEditor,
